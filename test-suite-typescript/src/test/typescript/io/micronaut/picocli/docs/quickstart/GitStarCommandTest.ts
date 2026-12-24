@@ -23,8 +23,8 @@ export class GitStarCommandTest {
             context.close();
         }
 
-        Assertions.assertTrue(output.toString().includes("micronaut-projects/micronaut-core has "));
-        Assertions.assertTrue(output.toString().includes("remkop/picocli has "));
+        Assertions.assertTrue(output.toString().includes("micronaut-projects/micronaut-core has 6001 stars"));
+        Assertions.assertTrue(output.toString().includes("remkop/picocli has 5002 stars"));
         Assertions.assertTrue(output.toString().includes("License: "));
     }
 }

@@ -30,7 +30,7 @@ class CommandFromMainThreadTest {
     void theParametersReachTheRunMethod() throws Exception {
         String output = run("io.micronaut.picocli.docs.quickstart.GitStarCommand", 1, "-v", "remkop/picocli");
 
-        assertTrue(output.contains("remkop/picocli has "), output);
+        assertTrue(output.contains("remkop/picocli has 5002 stars"), output);
         assertTrue(output.contains("License: "), output);
         assertFalse(output.contains("micronaut-projects/micronaut-core has "), output);
     }

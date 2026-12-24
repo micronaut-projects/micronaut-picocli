@@ -24,3 +24,9 @@ class TopCommandTest:
 
         called = PicocliRunner.call(SubCmd2, self.ctx, [])
         assert called == "Hi Sub Command 2!"
+
+    @Test
+    def test_sub_command_is_found_by_name(self):
+        assert PicocliRunner.execute(TopCommand, self.ctx, ["subcmd1"]) == 0
+        assert PicocliRunner.execute(TopCommand, self.ctx, ["subcmd2"]) == 0
+        assert PicocliRunner.execute(TopCommand, self.ctx, ["subcmd3"]) == 2

@@ -23,6 +23,7 @@ include 'test-suite-groovy'
 include 'test-suite-kotlin'
 include 'test-suite-python'
 include 'test-suite-typescript'
+include 'test-suite-utils'
 
 micronautBuild {
     useStandardizedProjectNames = true

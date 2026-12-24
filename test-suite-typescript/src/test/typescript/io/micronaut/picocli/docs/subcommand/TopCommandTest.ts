@@ -21,6 +21,7 @@ export class TopCommandTest {
 
     @Test
     testSubCommandIsFoundByName(): void {
+        Assertions.assertEquals(0, PicocliRunner.execute(TopCommand, this.context, "subcmd1"));
         Assertions.assertEquals(0, PicocliRunner.execute(TopCommand, this.context, "subcmd2"));
         Assertions.assertEquals(2, PicocliRunner.execute(TopCommand, this.context, "subcmd3"));
     }
