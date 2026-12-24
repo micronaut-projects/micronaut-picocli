@@ -6,6 +6,7 @@ from java.lang import Runnable
 from micronaut.configuration.picocli import PicocliRunner
 from picocli.CommandLine import Command, Option
 
+logging.basicConfig(level=logging.INFO)
 LOG = logging.getLogger(__name__)
 # end::imports[]
 
