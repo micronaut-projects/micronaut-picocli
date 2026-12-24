@@ -1,5 +1,4 @@
 // tag::imports[]
-import { PicocliRunner } from "java:io.micronaut.configuration.picocli";
 import { OneObject } from "java:io.micronaut.context.typescript";
 import { AllowsReflection } from "java:io.micronaut.core.annotation";
 import { HttpRequest } from "java:io.micronaut.http";
@@ -63,11 +62,6 @@ Open issues: ${project.get("open_issues")}
 `);
             }
         }
-    }
-
-    static main(args: string[]): void {
-        const exitCode = PicocliRunner.execute(GitStarCommand, ...args);
-        System.exit(exitCode);
     }
 }
 // end::class[]

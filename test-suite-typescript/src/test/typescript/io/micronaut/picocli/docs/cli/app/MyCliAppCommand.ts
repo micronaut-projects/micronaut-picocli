@@ -1,5 +1,4 @@
 // tag::imports[]
-import { PicocliRunner } from "java:io.micronaut.configuration.picocli";
 import { Prototype } from "java:io.micronaut.context.annotation";
 import { OneObject } from "java:io.micronaut.context.typescript";
 import { AllowsReflection } from "java:io.micronaut.core.annotation";
@@ -19,10 +18,6 @@ export class MyCliAppCommand implements Runnable { // <2>
     @CommandLine.Option({ names: ["-v", "--verbose"], description: "..." }) // <3>
     set verbose(verbose: boolean) {
         this.verboseOutput = verbose;
-    }
-
-    static main(args: string[]): void {
-        PicocliRunner.run(MyCliAppCommand, ...args); // <4>
     }
 
     run(): void { // <5>

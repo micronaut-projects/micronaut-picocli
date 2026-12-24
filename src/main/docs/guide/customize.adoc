@@ -8,6 +8,13 @@ The code below demonstrates how to do this:
 
 snippet::io.micronaut.picocli.docs.config.ConfigDemo[tags="imports,class"]
 
+[.lang-typescript]
+--
+The `main.ts` of the application calls picocli:
+
+snippet::io.micronaut.picocli.docs.config.main[languages="typescript", title="main.ts"]
+--
+
 [.lang-python]
 NOTE: picocli reads the `@Command`, `@Option` and `@Parameters` annotations reflectively from the Java class of the command, so the Python compiler must be told to keep them on the generated class: add `-Amicronaut.introspection.allowReflection=<package>.*` to the compiler arguments (`micronautBuild { python { compilerArgs.add(...) } }` in Gradle) or annotate the command with `@AllowsReflection` (`micronaut.core.annotation`).
 
@@ -19,4 +26,4 @@ NOTE: Picocli reads the `@Command`, `@Option` and `@Parameters` annotations from
 <3> An example of configuring the picocli command line parser.
 <4> An example of configuring the picocli usage help message.
 <5> Execute the command and return the result (this closes the application context).
-<6> Optionally call `System.exit` with the returned exit code.
+<6> Optionally call `System.exit` with the returned exit code. In TypeScript the number that `main` returns is the exit code.

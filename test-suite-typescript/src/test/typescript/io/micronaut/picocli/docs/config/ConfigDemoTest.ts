@@ -4,6 +4,7 @@ import { MicronautTest } from "java:io.micronaut.test.extensions.junit5.annotati
 import { Inject } from "java:jakarta.inject";
 import { Assertions, Test } from "java:org.junit.jupiter.api";
 import { ConfigDemo } from "./ConfigDemo";
+import main from "./main";
 
 @MicronautTest({ environments: ["cli"] })
 export class ConfigDemoTest {
@@ -16,5 +17,11 @@ export class ConfigDemoTest {
         const called = PicocliRunner.call(ConfigDemo, this.context);
 
         Assertions.assertEquals("Hi!", called);
+    }
+
+    @Test
+    testMainRunsTheCommand(): void {
+        Assertions.assertEquals(0, main([]));
+        Assertions.assertEquals(2, main(["--unknown"]));
     }
 }

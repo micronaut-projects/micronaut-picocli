@@ -8,6 +8,13 @@ The easiest way to do this is to declare the subcommands on the top-level comman
 
 snippet::io.micronaut.picocli.docs.subcommand.TopCommand[tags="imports,class"]
 
+[.lang-typescript]
+--
+The `main.ts` of the application starts the top-level command:
+
+snippet::io.micronaut.picocli.docs.subcommand.main[languages="typescript", title="main.ts"]
+--
+
 [.lang-python]
 NOTE: picocli reads the `@Command`, `@Option` and `@Parameters` annotations reflectively from the Java class of the command, so the Python compiler must be told to keep them on the generated class: add `-Amicronaut.introspection.allowReflection=<package>.*` to the compiler arguments (`micronautBuild { python { compilerArgs.add(...) } }` in Gradle) or annotate the command with `@AllowsReflection` (`micronaut.core.annotation`).
 

@@ -13,6 +13,13 @@ The generated command looks like this:
 
 snippet::io.micronaut.picocli.docs.cli.app.MyCliAppCommand[tags="imports,class"]
 
+[.lang-typescript]
+--
+A TypeScript application starts with `main.ts`, at the root of the source directory, not with a method of the command. It exports the `main` function, and the number that the function returns is the exit code:
+
+snippet::main[languages="typescript", title="main.ts"]
+--
+
 [.lang-python]
 NOTE: picocli reads the `@Command`, `@Option` and `@Parameters` annotations reflectively from the Java class of the command, so the Python compiler must be told to keep them on the generated class: add `-Amicronaut.introspection.allowReflection=<package>.*` to the compiler arguments (`micronautBuild { python { compilerArgs.add(...) } }` in Gradle) or annotate the command with `@AllowsReflection` (`micronaut.core.annotation`).
 

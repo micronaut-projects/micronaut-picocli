@@ -3,6 +3,7 @@ import type { ApplicationContext } from "java:io.micronaut.context";
 import { MicronautTest } from "java:io.micronaut.test.extensions.junit5.annotation";
 import { Inject } from "java:jakarta.inject";
 import { Assertions, Test } from "java:org.junit.jupiter.api";
+import main from "./main";
 import { SubCmd1, SubCmd2, TopCommand } from "./TopCommand";
 
 @MicronautTest({ environments: ["cli"] })
@@ -22,5 +23,11 @@ export class TopCommandTest {
     testSubCommandIsFoundByName(): void {
         Assertions.assertEquals(0, PicocliRunner.execute(TopCommand, this.context, "subcmd2"));
         Assertions.assertEquals(2, PicocliRunner.execute(TopCommand, this.context, "subcmd3"));
+    }
+
+    @Test
+    testMainRunsTheCommand(): void {
+        Assertions.assertEquals(0, main(["subcmd2"]));
+        Assertions.assertEquals(2, main(["subcmd3"]));
     }
 }

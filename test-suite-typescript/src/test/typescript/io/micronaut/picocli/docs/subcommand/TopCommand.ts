@@ -1,5 +1,4 @@
 // tag::imports[]
-import { PicocliRunner } from "java:io.micronaut.configuration.picocli";
 import { Prototype } from "java:io.micronaut.context.annotation";
 import { AllowsReflection } from "java:io.micronaut.core.annotation";
 import type { Callable } from "java:java.util.concurrent";
@@ -31,10 +30,6 @@ export class SubCmd2 implements Callable<string> { // <2>
 @AllowsReflection
 @Prototype
 export class TopCommand implements Callable<string> { // <2>
-
-    static main(args: string[]): void {
-        PicocliRunner.execute(TopCommand, ...args); // <3>
-    }
 
     call(): string {
         return "Hi Top Command!";
