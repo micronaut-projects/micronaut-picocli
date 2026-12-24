@@ -17,7 +17,8 @@ class ConfigDemo(Callable[object]):
     def execute(clazz: type, args: list[str]) -> int:
         context = ApplicationContext.builder(clazz, Environment.CLI).start()  # <1>
         try:
-            return (CommandLine(clazz, MicronautFactory(context))  # <2>
+            factory = MicronautFactory(context)
+            return (CommandLine(factory.create(clazz), factory)  # <2>
                     .setCaseInsensitiveEnumValuesAllowed(True)  # <3>
                     .setUsageHelpAutoWidth(True)  # <4>
                     .execute(args))  # <5>

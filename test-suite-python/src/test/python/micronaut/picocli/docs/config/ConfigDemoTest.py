@@ -19,3 +19,8 @@ class ConfigDemoTest:
         called = PicocliRunner.call(ConfigDemo, self.ctx, [])
 
         assert called == "Hi!"
+
+    @Test
+    def test_execute_configures_the_command_line(self):
+        assert ConfigDemo.execute(ConfigDemo, []) == 0
+        assert ConfigDemo.execute(ConfigDemo, ["--unknown"]) == 2
