@@ -45,8 +45,9 @@ class GitStarCommand(Runnable):
             print(f"{slug} has {m['watchers']} stars")
 
             if self.verbose:
+                license = m["license"]["name"] if m["license"] else "none"
                 print(f"Description: {m['description']}\n"
-                      f"License: {m['license']['name']}\n"
+                      f"License: {license}\n"
                       f"Forks: {m['forks']}\n"
                       f"Open issues: {m['open_issues']}\n")
 
