@@ -15,7 +15,7 @@ snippet::io.micronaut.picocli.docs.cli.app.MyCliAppCommand[tags="imports,class"]
 
 [.lang-typescript]
 --
-A TypeScript application starts with `main.ts`, at the root of the source directory, not with a method of the command. It exports the `main` function, and the number that the function returns is the exit code:
+A TypeScript application starts with `main.ts`, at the root of the source directory, not with a method of the command. It imports the command from its file, so write there the path of that file in your application, relative to `main.ts`. It exports the `main` function, and the number that the function returns is the exit code:
 
 snippet::main[languages="typescript", title="main.ts"]
 --
