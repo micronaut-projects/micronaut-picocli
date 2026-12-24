@@ -16,6 +16,9 @@ snippet::io.micronaut.picocli.docs.cli.app.MyCliAppCommand[tags="imports,class"]
 [.lang-python]
 NOTE: picocli reads the `@Command`, `@Option` and `@Parameters` annotations reflectively from the Java class of the command, so the Python compiler must be told to keep them on the generated class: add `-Amicronaut.introspection.allowReflection=<package>.*` to the compiler arguments (`micronautBuild { python { compilerArgs.add(...) } }` in Gradle) or annotate the command with `@AllowsReflection` (`micronaut.core.annotation`).
 
+[.lang-typescript]
+NOTE: Picocli reads the `@Command`, `@Option` and `@Parameters` annotations from the Java class of the command by reflection. `@AllowsReflection` keeps the annotations of the TypeScript class on that Java class, so annotate each command with it. `@Prototype` makes the command a bean: a TypeScript object that Micronaut does not create as a bean has no event loop to run on. Put `@Option` and `@Parameters` on a setter (`set verbose(...)`), not on a field: the fields of a TypeScript object are in JavaScript, where Picocli cannot write them. Picocli first sets the options and then calls `run()`. `@OneObject` makes both reach the same object: without it each event loop has a command object of its own.
+
 <1> The picocli link:https://picocli.info/apidocs/picocli/CommandLine.Command.html[@Command] annotation designates this class as a command. The `mixinStandardHelpOptions` attribute adds `--help` and `--version` options to it.
 <2> By implementing `Runnable` or `Callable` your application can be executed in a single line (<4>) and picocli takes care of handling invalid input and requests for usage help (`<cmd> --help`) or version information (`<cmd> --version`).
 <3> An example option. Options can have any name and be of https://picocli.info/#_strongly_typed_everything[any type]. The generated code contains this example boolean flag option that lets the user request more verbose output.

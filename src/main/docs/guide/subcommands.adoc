@@ -11,6 +11,9 @@ snippet::io.micronaut.picocli.docs.subcommand.TopCommand[tags="imports,class"]
 [.lang-python]
 NOTE: picocli reads the `@Command`, `@Option` and `@Parameters` annotations reflectively from the Java class of the command, so the Python compiler must be told to keep them on the generated class: add `-Amicronaut.introspection.allowReflection=<package>.*` to the compiler arguments (`micronautBuild { python { compilerArgs.add(...) } }` in Gradle) or annotate the command with `@AllowsReflection` (`micronaut.core.annotation`).
 
+[.lang-typescript]
+NOTE: Picocli reads the `@Command` annotation from the Java class of the command by reflection. `@AllowsReflection` keeps the annotations of the TypeScript class on that Java class, so annotate each command with it. `@Prototype` makes the command a bean: a TypeScript object that Micronaut does not create as a bean has no event loop to run on.
+
 <1> The top-level command has two subcommands, `SubCmd1` and `SubCmd2`.
 <2> Let all commands in the hierarchy implement `Runnable` or `Callable`.
 <3> Start the application with `PicocliRunner`. This creates an `ApplicationContext` that instantiates the commands and performs the dependency injection.
