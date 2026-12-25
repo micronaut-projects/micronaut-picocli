@@ -21,4 +21,10 @@ class ConfigDemoSpec extends Specification {
         cleanup:
         ctx.stop()
     }
+
+    void "test execute configures the command line"() {
+        expect:
+        ConfigDemo.execute(ConfigDemo, [] as String[]) == 0
+        ConfigDemo.execute(ConfigDemo, ['--unknown'] as String[]) == 2
+    }
 }

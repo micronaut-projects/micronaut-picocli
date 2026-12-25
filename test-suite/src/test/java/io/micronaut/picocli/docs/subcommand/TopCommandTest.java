@@ -25,4 +25,13 @@ class TopCommandTest {
             assertEquals("Hi Sub Command 2!", called);
         }
     }
+
+    @Test
+    void testSubCommandIsFoundByName() {
+        try (ApplicationContext ctx = ApplicationContext.run(Environment.CLI, Environment.TEST)) {
+            assertEquals(0, PicocliRunner.execute(TopCommand.class, ctx, "subcmd1"));
+            assertEquals(0, PicocliRunner.execute(TopCommand.class, ctx, "subcmd2"));
+            assertEquals(2, PicocliRunner.execute(TopCommand.class, ctx, "subcmd3"));
+        }
+    }
 }

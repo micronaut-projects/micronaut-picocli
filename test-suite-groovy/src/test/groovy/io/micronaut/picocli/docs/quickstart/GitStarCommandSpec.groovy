@@ -20,8 +20,9 @@ class GitStarCommandSpec extends Specification {
         String output = baos.toString()
 
         then:
-        output.contains('micronaut-projects/micronaut-core has ')
-        output.contains('remkop/picocli has ')
+        output.contains('micronaut-projects/micronaut-core has 6001 stars')
+        output.contains('remkop/picocli has 5002 stars')
+        output.contains('License: Apache License 2.0')
 
         cleanup:
         ctx.stop()
