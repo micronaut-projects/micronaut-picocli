@@ -22,7 +22,7 @@ public class GitHubResponses {
     );
 
     @RequestFilter
-    HttpResponse<?> answer(HttpRequest<?> request) {
+    HttpResponse<Map<String, Object>> answer(HttpRequest<?> request) {
         Integer watchers = WATCHERS.get(request.getPath());
         if (watchers == null) {
             return HttpResponse.notFound();

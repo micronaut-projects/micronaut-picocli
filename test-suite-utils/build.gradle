@@ -12,3 +12,11 @@ dependencies {
     // micronaut-build adds the launcher without a version, which nothing else here supplies
     testRuntimeOnly mnTest.junit.platform.launcher
 }
+
+// Only the tests use this project, so Sonar would report it as uncovered code. The root project adds the extension after this project is evaluated.
+gradle.projectsEvaluated {
+    def sonar = extensions.findByName("sonar")
+    if (sonar != null) {
+        sonar.skipProject = true
+    }
+}

@@ -24,3 +24,4 @@ class GitStarCommandTest:
 
         assert "micronaut-projects/micronaut-core has 6001 stars" in output.getvalue()
         assert "remkop/picocli has 5002 stars" in output.getvalue()
+        assert "License: Apache License 2.0" in output.getvalue()
