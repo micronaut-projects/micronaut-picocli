@@ -7,14 +7,14 @@ from picocli.CommandLine import Command
 
 # tag::class[]
 @Command(name="subcmd1")
-class SubCmd1(Callable[object]):  # <2>
+class SubCmd1(Callable[object]):
 
     def call(self) -> object:
         return "Hi Sub Command 1!"
 
 
 @Command(name="subcmd2")
-class SubCmd2(Callable[object]):  # <2>
+class SubCmd2(Callable[object]):
 
     def call(self) -> object:
         return "Hi Sub Command 2!"

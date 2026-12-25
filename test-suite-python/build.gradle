@@ -19,7 +19,3 @@ micronautBuild {
         compilerArgs.add("-Amicronaut.introspection.allowReflection=micronaut.picocli.docs.*")
     }
 }
-
-tasks.withType(Test).configureEach {
-    systemProperty "micronaut.python.pool.enabled", "false"
-}

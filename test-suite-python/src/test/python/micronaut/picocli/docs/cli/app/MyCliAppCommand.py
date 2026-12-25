@@ -1,13 +1,12 @@
 # tag::imports[]
-import logging
 from typing import Annotated
 
 from java.lang import Runnable
 from micronaut.configuration.picocli import PicocliRunner
+from org.slf4j import LoggerFactory
 from picocli.CommandLine import Command, Option
 
-logging.basicConfig(level=logging.INFO)
-LOG = logging.getLogger(__name__)
+LOG = LoggerFactory.getLogger("my.cli.app.MyCliAppCommand")
 # end::imports[]
 
 
