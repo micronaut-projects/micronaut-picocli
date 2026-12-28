@@ -1,5 +1,5 @@
 [versions]
-micronaut = "5.3.2"
+micronaut = "5.3.3"
 managed-picocli = "4.7.7"
 
 [libraries]
