@@ -22,8 +22,9 @@ class GitStarCommandTest {
             PicocliRunner.run(GitStarCommand.class, ctx, args);
             String output = baos.toString();
 
-            assertTrue(output.contains("micronaut-projects/micronaut-core has "));
-            assertTrue(output.contains("remkop/picocli has "));
+            assertTrue(output.contains("micronaut-projects/micronaut-core has 6001 stars"));
+            assertTrue(output.contains("remkop/picocli has 5002 stars"));
+            assertTrue(output.contains("License: Apache License 2.0"));
         }
     }
 }

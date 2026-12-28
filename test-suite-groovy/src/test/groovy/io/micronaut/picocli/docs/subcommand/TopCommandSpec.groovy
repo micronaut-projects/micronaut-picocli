@@ -33,4 +33,17 @@ class TopCommandSpec extends Specification {
         cleanup:
         ctx.stop()
     }
+
+    void "test sub command is found by name"() {
+        given:
+        ApplicationContext ctx = ApplicationContext.run(Environment.CLI, Environment.TEST)
+
+        expect:
+        PicocliRunner.execute(TopCommand, ctx, 'subcmd1') == 0
+        PicocliRunner.execute(TopCommand, ctx, 'subcmd2') == 0
+        PicocliRunner.execute(TopCommand, ctx, 'subcmd3') == 2
+
+        cleanup:
+        ctx.stop()
+    }
 }

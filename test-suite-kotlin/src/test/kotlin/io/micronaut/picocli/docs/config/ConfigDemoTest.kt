@@ -17,4 +17,18 @@ class ConfigDemoTest {
             assertEquals("Hi!", called)
         }
     }
+
+    @Test
+    fun testExecuteConfiguresTheCommandLine() {
+        assertEquals(0, execute())
+        assertEquals(2, execute("--unknown"))
+    }
+
+    private fun execute(vararg args: String): Any? {
+        // private in the sample, whose main method ends the process
+        val execute = ConfigDemo.Companion::class.java
+            .getDeclaredMethod("execute", Class::class.java, Array<String>::class.java)
+        execute.isAccessible = true
+        return execute.invoke(ConfigDemo.Companion, ConfigDemo::class.java, args)
+    }
 }

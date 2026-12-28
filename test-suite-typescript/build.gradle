@@ -1,0 +1,12 @@
+plugins {
+    id 'java'
+    id 'io.micronaut.build.internal.picocli-testsuite'
+    id 'io.micronaut.build.internal.typescript'
+}
+
+// The examples of the guide, in TypeScript.
+dependencies {
+    testImplementation("io.micronaut:micronaut-context-typescript")
+    testImplementation(mnTest.junit.jupiter.api)
+    testImplementation(mnTest.micronaut.test.junit5)
+}
